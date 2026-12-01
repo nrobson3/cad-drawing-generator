@@ -1,5 +1,18 @@
 # cad-drawing-generator
 
+**Engineering drawings as code.** ISO drawing sheets from Python: views and sections cut from an STL, dimensions, tolerances and GD&T frames, saved as PDF, SVG or PNG.
+
+![Flanged bushing drawn by examples/flanged_bushing.py](docs/flanged_bushing.png)
+
+*`examples/flanged_bushing.py`: the part is generated as a mesh from its turned
+profile. Section A-A and the end view are cut from that mesh. Datum A is the
+bore axis, with circular runout, perpendicularity and flatness frames.*
+
+```
+pip install numpy matplotlib
+python examples/flanged_bushing.py    # writes examples/out/flanged_bushing.pdf
+```
+
 `drawsheet` is a small Python library for engineering drawing sheets. It builds
 ISO-style sheets in code: frame, title block, views cut from the part's own
 geometry, dimensions and geometric tolerances. Output is a vector PDF or SVG,
@@ -10,12 +23,6 @@ base views and an automatic dimension pass, but not section or detail views,
 dimensions you place, or feature control frames. Drawings for jobs that repeat (a
 part family, a revision, a sheet regenerated after a model change) are faster and
 more consistent when the sheet is a script.
-
-![Flanged bushing drawn by examples/flanged_bushing.py](docs/flanged_bushing.png)
-
-*`examples/flanged_bushing.py`: the part is generated as a mesh from its turned
-profile. Section A-A and the end view are cut from that mesh. Datum A is the
-bore axis, with circular runout, perpendicularity and flatness frames.*
 
 ## What it does
 
